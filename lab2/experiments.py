@@ -41,22 +41,21 @@ def policies_table():
 
 
 def plot_policies(rows):
-    figure, (left, right) = plt.subplots(1, 2, figsize=(11, 4))
-    for n in range(N_MIN, N_MAX + 1):
+    figure, (money, wait, share) = plt.subplots(1, 3, figsize=(13, 4))
+    for n, style in zip(range(N_MIN, N_MAX + 1), ("o-", "s-", "x--")):
         own = [row for row in rows if row["num_cashiers"] == n]
-        left.plot(
-            [100 * r["discount"] for r in own], [r["objective"] / 1000 for r in own], "o-", label=f"касс: {n}"
-        )
-    left.set(xlabel="Скидка, %", ylabel="Прибыль минус штрафы, тыс. руб. в день", ylim=(0, None))
-    left.legend()
+        money.plot([100 * r["discount"] for r in own], [r["objective"] / 1000 for r in own], style, label=f"касс: {n}")
+    money.set(xlabel="Скидка, %", ylabel="Прибыль минус штрафы, тыс. руб. в день")
+    money.legend()
     no_discount = [row for row in rows if row["discount"] == 0]
-    bars = right.bar(
-        [str(r["num_cashiers"]) for r in no_discount], [100 * r["violation_share"] for r in no_discount]
-    )
-    right.bar_label(bars, fmt="%.1f %%")
-    right.axhline(20, color="red", linestyle="--", label="допустимо не больше 20 %")
-    right.set(xlabel="Число касс", ylabel="Ждали дольше 5 минут, %", ylim=(0, 25))
-    right.legend()
+    names = [str(row["num_cashiers"]) for row in no_discount]
+    for axis, values, title in (
+        (wait, [row["avg_wait"] for row in no_discount], "Среднее ожидание, мин"),
+        (share, [100 * row["violation_share"] for row in no_discount], "Ждали дольше 5 минут, %"),
+    ):
+        bars = axis.bar(names, values)
+        axis.bar_label(bars, [f"{value:.2f}".replace(".", ",") for value in values])
+        axis.set(xlabel="Число касс", ylabel=title)
     figure.tight_layout()
     figure.savefig(RESULTS / "policies.png", dpi=150)
 
