@@ -1,0 +1,86 @@
+{
+ "failed": {
+  "Без мутации": [],
+  "M1": [
+   "test_usual_calls_wait_longer_when_vip_share_grows",
+   "test_vip_is_second_and_does_not_interrupt",
+   "test_vip_waits_less_than_usual"
+  ],
+  "M2": [
+   "test_fifo_inside_priority",
+   "test_usual_calls_wait_longer_when_vip_share_grows",
+   "test_vip_waits_less_than_usual"
+  ],
+  "M2б": [
+   "test_fifo_inside_priority"
+  ],
+  "M3": [
+   "test_load_matches_theory",
+   "test_vip_is_second_and_does_not_interrupt",
+   "test_waiting_matches_erlang"
+  ],
+  "M4": [
+   "test_load_matches_theory",
+   "test_priority_does_not_change_total_waiting",
+   "test_usual_calls_wait_longer_when_vip_share_grows",
+   "test_vip_is_second_and_does_not_interrupt"
+  ],
+  "M5": [
+   "test_little_law",
+   "test_load_matches_theory",
+   "test_vip_is_second_and_does_not_interrupt",
+   "test_waiting_matches_erlang"
+  ]
+ },
+ "numbers": {
+  "Без мутации": {
+   "all": 4.433623418856075,
+   "vip": 1.0416828896202173,
+   "usual": 5.287061509905095,
+   "sd": 7.0585061020031326,
+   "load": 0.8010511704845996
+  },
+  "M1": {
+   "all": 4.4513254300239495,
+   "vip": 4.466108307810026,
+   "usual": 4.447621248093887,
+   "sd": 6.239939513244551,
+   "load": 0.8010398315152336
+  },
+  "M2": {
+   "all": 4.4296133050984405,
+   "vip": 4.453898263168438,
+   "usual": 4.42346281051475,
+   "sd": 8.717757341016375,
+   "load": 0.8010661279078373
+  },
+  "M2б": {
+   "all": 4.430809290119646,
+   "vip": 1.0429097997904815,
+   "usual": 5.283062685131319,
+   "sd": 9.6077975409035,
+   "load": 0.8010566128683112
+  },
+  "M3": {
+   "all": 0.6629352189034455,
+   "vip": 0.3302465333437967,
+   "usual": 0.7466838771893327,
+   "sd": 1.659438424114101,
+   "load": 0.5609627328216992
+  },
+  "M4": {
+   "all": 2.2192816970561813,
+   "vip": 0.7409294833233955,
+   "usual": 2.591165581021228,
+   "sd": 4.008197332853756,
+   "load": 0.7207040518384029
+  },
+  "M5": {
+   "all": 8.435810245353817,
+   "vip": 5.046538879828779,
+   "usual": 9.288279254556082,
+   "sd": 8.145537305886368,
+   "load": 0.0
+  }
+ }
+}
