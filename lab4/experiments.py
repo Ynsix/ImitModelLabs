@@ -5,6 +5,7 @@
 
 import json
 from concurrent.futures import ProcessPoolExecutor
+from functools import cache
 from math import ceil, sqrt
 from pathlib import Path
 
@@ -51,9 +52,15 @@ def one_run(job):
     return np.array([call.wait for call in calls]), np.array([call.vip for call in calls])
 
 
+@cache
+def processes():
+    """Один набор процессов на все прогоны: в Windows их запуск занимает заметное время."""
+    return ProcessPoolExecutor()
+
+
 def run(seeds, n=N, rho=RHO, vip_share=0.0, vip_first=True, length=N0):
-    with ProcessPoolExecutor() as pool:
-        return list(pool.map(one_run, [(seed, n, rho, vip_share, vip_first, length) for seed in seeds]))
+    jobs = [(seed, n, rho, vip_share, vip_first, length) for seed in seeds]
+    return list(processes().map(one_run, jobs))
 
 
 def response(runs, start, window=WINDOW, usual_only=False):

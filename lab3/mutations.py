@@ -120,7 +120,7 @@ if __name__ == "__main__":
     for group, tests in GROUPS.items():
         matrix.append([group, *("✓" if failed[m] & set(tests) else "✗" for m in MUTATIONS)])
     with open(RESULTS / "mutations.csv", "w", newline="", encoding="utf-8") as file:
-        csv.writer(file).writerows(matrix)
+        csv.writer(file, lineterminator="\n").writerows(matrix)
     summary = {"failed": {m: sorted(tests) for m, tests in failed.items()}, "numbers": effect}
     text = json.dumps(summary, ensure_ascii=False, indent=1)
     (RESULTS / "mutations.json").write_text(text, encoding="utf-8")

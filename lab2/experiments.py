@@ -34,7 +34,7 @@ def policies_table():
         for discount in DISCOUNTS:
             rows.append({"num_cashiers": n, "discount": discount, **vars(evaluate(n, discount))})
     with open(RESULTS / "policies.csv", "w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, rows[0].keys())
+        writer = csv.DictWriter(file, rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return rows
