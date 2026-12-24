@@ -190,7 +190,7 @@ def part_4(start, repeats):
     for corner, (n, rho) in CORNERS.items():
         values = response(run(SEEDS["corners"][corner][:repeats], n, rho), start)
         lam = rho * n * MU
-        table[corner] = {"n": n, "rho": rho, "lam": lam, "theory": erlang_c(lam, MU, n)[1], **as_dict(values)}
+        table[corner] = {"operators": n, "rho": rho, "lam": lam, "theory": erlang_c(lam, MU, n)[1], **as_dict(values)}
 
     signs = {"A": (-1, 1, -1, 1), "B": (-1, -1, 1, 1), "AB": (1, -1, -1, 1)}
     pooled = sqrt(np.mean([row["sd"] ** 2 for row in table.values()]))

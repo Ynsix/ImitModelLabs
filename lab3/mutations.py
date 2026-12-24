@@ -77,7 +77,7 @@ def mutate(name, folder):
 
 def failed_tests(folder):
     report = folder / "report.xml"
-    command = [sys.executable, "-m", "pytest", "lab3", f"--junitxml={report}", "-o", "pythonpath=."]
+    command = [sys.executable, "-m", "pytest", "lab3", f"--junitxml={report}"]
     subprocess.run(command, cwd=folder, stdout=subprocess.DEVNULL, check=False)
     cases = list(xml.parse(report).iter("testcase"))
     return {case.get("name") for case in cases if len(case)}, len(cases)
